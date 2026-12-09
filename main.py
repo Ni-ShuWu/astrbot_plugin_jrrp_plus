@@ -1,19 +1,15 @@
-import sys
-import os
 import random
 import json
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from typing import Optional
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
 from astrbot.api.event import filter, AstrMessageEvent
 from astrbot.api.star import Context, Star, StarTools, register
 from astrbot.api import logger
 
-from jrrp import generate_fortune
-from tarot import draw_spread, format_spread_result
+from .jrrp import generate_fortune
+from .tarot import draw_spread, format_spread_result
 
 CST = timezone(timedelta(hours=8), "Asia/Shanghai")
 
@@ -59,7 +55,7 @@ class DailyTarotRecord:
     "jrrp_plus",
     "Ni-ShuWu",
     "今日人品 & 塔罗牌占卜插件。支持 /jrrp, /tarot, /tarot3, /tarot_celtic, /daily 等命令。每种塔罗牌阵每天独立限抽一次。",
-    "2.2.1",
+    "2.2.2",
     "https://github.com/Ni-ShuWu/astrbot_plugin_jrrp_plus",
 )
 class JrrpPlusPlugin(Star):
