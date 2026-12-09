@@ -1,4 +1,5 @@
 import random
+from hashlib import sha256
 from datetime import datetime, timezone, timedelta
 
 CST = timezone(timedelta(hours=8), "Asia/Shanghai")
@@ -19,8 +20,9 @@ FORTUNE_RANGES = [(1, 10), (11, 30), (31, 50), (51, 70), (71, 90), (91, 100)]
 def generate_fortune(user_id: str) -> tuple:
     utc_8 = datetime.now(CST)
     date_str = utc_8.strftime("%Y%m%d")
-    userseed = hash(date_str + user_id)
-    rng = random.Random(userseed)
+    # Python salts hash(str) per process, so use a stable seed instead.
+    seed = sha256(f"jrrp_plus:{date_str}:{user_id}".encode("utf-8")).digest()
+    rng = random.Random(int.from_bytes(seed, "big"))
 
     selected_range = rng.choices(FORTUNE_RANGES, weights=FORTUNE_WEIGHTS, k=1)[0]
     rp = rng.randint(selected_range[0], selected_range[1])
